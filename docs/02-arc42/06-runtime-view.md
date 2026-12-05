@@ -1,10 +1,10 @@
-# 6. Runtime View
+# 6. Runtime view
 
-The programs have no long-running process. Each one starts, prints lines to the console and ends. Three scenarios cover the main behaviour.
+This section shows how the programs run. None has a long-running process: each one starts, prints lines to the console and ends. Three scenarios cover the main behaviour.
 
 ## Scenario 1: a learner compiles and runs one lesson
 
-Source: `BASIC/OOP/PolymorphismExample.java`.
+A learner compiles one lesson file and runs its class. Source: `BASIC/OOP/PolymorphismExample.java`.
 
 ```mermaid
 sequenceDiagram
@@ -24,11 +24,11 @@ The file declares `package OOP`. The class therefore has the name `OOP.Polymorph
 
 ## Scenario 2: the Inheritance Maven module runs
 
-Source: `Java OOPS and Some Probelms/Inharitance/src/main/java/org/example/Main.java`.
+A learner runs the demo of the Inheritance module. Source: `Java OOPS and Some Probelms/Inharitance/src/main/java/org/example/Main.java`.
 
 ```mermaid
 sequenceDiagram
-    participant main as Main
+    participant main as Demo Main
     participant dog as Dog
     participant animal as Animal
     main->>dog: new Dog Buddy
@@ -43,11 +43,11 @@ sequenceDiagram
     main-->>main: prints today's date
 ```
 
-`speak` is overridden in `Dog`, so the subclass method runs. `eat` is inherited from `Animal`.
+`speak` is overridden in `Dog`, so the subclass method runs. `eat` is inherited from `Animal`. The printed date changes each day.
 
 ## Scenario 3: encapsulation rejects a bad value
 
-Source: `BASIC/OOP/EncapsulationExample.java`.
+A learner sets an invalid age on a `Person`. Source: `BASIC/OOP/EncapsulationExample.java`.
 
 ```mermaid
 sequenceDiagram
@@ -62,9 +62,11 @@ sequenceDiagram
     Note over person: the stored age stays at 25
 ```
 
-The setter checks the value and prints a message. It does not throw an exception.
+The setter checks the value and prints a message. It does not throw an exception. Zero is rejected too, because the check is `age > 0`.
 
 ## Not covered
 
 - Threads, network calls and file input. None are used.
 - The `Math.random()` calls in `BASIC/Basic/Math.java`. Their output differs on each run.
+
+**Evidence:** `BASIC/OOP/PolymorphismExample.java`, `Java OOPS and Some Probelms/Inharitance/src/main/java/org/example/Main.java`, `Java OOPS and Some Probelms/Inharitance/src/main/java/org/example/Dog.java`, `Java OOPS and Some Probelms/Inharitance/src/main/java/org/example/Animal.java`, `BASIC/OOP/EncapsulationExample.java`, `BASIC/Basic/Math.java`
